@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paramjit Kaur – Computer Faculty</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1a1208;
+      --paper:    #fdf6e3;
+      --saffron:  #d4880a;
+      --dust:     #e8d8b4;
+      --rule:     #c8a84b;
+      --mid:      #6b5a35;
+      --soft:     #f5ede0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    nav a {
+      display: inline-block;
+      color: var(--dust);
+      text-decoration: none;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.2rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:first-child { border-left: 1px solid rgba(255,255,255,0.08); }
+    nav a:hover { color: var(--saffron); background: rgba(255,255,255,0.04); }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background: var(--soft);
+      border-bottom: 3px double var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 38px,
+          rgba(200,168,75,0.12) 38px,
+          rgba(200,168,75,0.12) 39px
+        );
+      pointer-events: none;
+    }
+    .header-ornament {
+      font-size: 1.5rem;
+      color: var(--saffron);
+      letter-spacing: 0.5em;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+    header h1 span {
+      display: block;
+      font-size: 0.38em;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--saffron);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+    .header-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem auto 0;
+      max-width: 400px;
+    }
+    .header-rule::before,
+    .header-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .header-rule span { color: var(--saffron); font-size: 1.1rem; }
+
+    /* ── WRAPPER ── */
+    .wrapper { max-width: 820px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── SECTION ── */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--dust);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      font-family: 'EB Garamond', serif;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.6rem;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 3.5rem; height: 2px;
+      background: var(--saffron);
+    }
+    p { margin-bottom: 1rem; color: #3a2e18; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── ABOUT CARD ── */
+    .about-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media(max-width: 600px) { .about-card { grid-template-columns: 1fr; } }
+    .about-badge {
+      background: var(--ink);
+      color: var(--dust);
+      padding: 2rem;
+      text-align: center;
+    }
+    .about-badge .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--saffron); display: block; line-height: 1; }
+    .about-badge .label { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dust); margin-top: 0.4rem; display: block; }
+    .about-badge .sub { font-style: italic; font-size: 0.95rem; color: rgba(232,216,180,0.7); margin-top: 0.25rem; display: block; }
+
+    /* ── TIMELINE ── */
+    .timeline { list-style: none; margin-top: 0.5rem; }
+    .timeline li {
+      position: relative;
+      padding: 1.25rem 1.25rem 1.25rem 3rem;
+      margin-bottom: 1rem;
+      background: var(--soft);
+      border-left: 3px solid var(--rule);
+    }
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -8px; top: 1.5rem;
+      width: 12px; height: 12px;
+      background: var(--saffron);
+      border-radius: 50%;
+      border: 2px solid var(--paper);
+    }
+    .timeline .period {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 0.3rem;
+    }
+    .timeline .role {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .timeline .org { font-style: italic; color: var(--mid); }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .skill-item {
+      border: 1px solid var(--rule);
+      padding: 0.9rem 1rem;
+      background: var(--soft);
+      font-size: 0.92rem;
+      color: var(--mid);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .skill-item::before {
+      content: '◆';
+      color: var(--saffron);
+      font-size: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* ── HOMETOWN ── */
+    .hometown-block {
+      background: var(--ink);
+      color: var(--dust);
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .hometown-icon {
+      font-size: 3rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .hometown-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--saffron);
+      margin-bottom: 0.5rem;
+    }
+    .hometown-block p { color: rgba(232,216,180,0.85); margin-bottom: 0.4rem; }
+    .hometown-block p:last-child { margin: 0; }
+
+    /* ── CONTACT ── */
+    .contact-list { list-style: none; margin-top: 1rem; }
+    .contact-list li {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--dust);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1rem;
+    }
+    .contact-list li:first-child { border-top: 1px solid var(--dust); }
+    .contact-list .icon {
+      width: 2rem; text-align: center;
+      color: var(--saffron); font-size: 1.1rem;
+    }
+    .contact-list .key {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      width: 4.5rem;
+      flex-shrink: 0;
+    }
+    .contact-list a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+    .contact-list a:hover { color: var(--saffron); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(232,216,180,0.55);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+    footer strong { color: var(--saffron); font-weight: 400; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#hometown">Hometown</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <span class="header-ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
+    <h1>
+      Paramjit Kaur
+      <span>Computer Faculty &nbsp;·&nbsp; Educator</span>
+    </h1>
+    <div class="header-rule"><span>❧</span></div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrapper">
+      <span class="section-label">Introduction</span>
+      <h2>About Me</h2>
+      <div class="about-card">
+        <div>
+          <p>
+            I am <strong>Paramjit Kaur</strong>, a dedicated Computer Faculty at
+            <strong>Government High School Madhak</strong>, Punjab. With a teaching career
+            spanning over sixteen years, I have been passionate about bringing digital
+            literacy and computer education to young learners in rural Punjab.
+          </p>
+          <p>
+            My journey in education began in <strong>September 2008</strong>. I believe that
+            access to quality computer education is a cornerstone of opportunity, and I strive
+            every day to make that a reality for my students.
+          </p>
+          <p>
+            Rooted in the values of my hometown <em>Delianwali</em> in District Faridkot,
+            I bring dedication, warmth, and community spirit to my classroom.
+          </p>
+        </div>
+        <div class="about-badge">
+          <span class="big">16+</span>
+          <span class="label">Years of Teaching</span>
+          <span class="sub">Since September 2008</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrapper">
+      <span class="section-label">Career</span>
+      <h2>Professional Experience</h2>
+      <ul class="timeline">
+        <li>
+          <span class="period">September 2008 – Present</span>
+          <span class="role">Computer Faculty</span>
+          <span class="org">Government High School Madhak, Punjab</span>
+          <p style="margin-top:0.6rem; font-size:0.95rem;">
+            Teaching computer science fundamentals, digital literacy, and practical software
+            skills to students at the secondary level. Responsible for curriculum delivery,
+            lab management, and student assessments.
+          </p>
+        </li>
+        <li>
+          <span class="period">Earlier Tenure</span>
+          <span class="role">Computer Faculty (Previous Posting)</span>
+          <span class="org">Government High School Madhak, Punjab</span>
+          <p style="margin-top:0.6rem; font-size:0.95rem;">
+            Also served as Computer Faculty at GHS Madhak during an earlier posting,
+            demonstrating a long-standing commitment to the school and its student community.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrapper">
+      <span class="section-label">Expertise</span>
+      <h2>Education &amp; Skills</h2>
+      <p>
+        As a Computer Faculty in the Punjab government school system, my skill set spans
+        both technical computing knowledge and effective classroom pedagogy.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-item">Computer Fundamentals</div>
+        <div class="skill-item">MS Office Suite</div>
+        <div class="skill-item">Internet &amp; Web Browsing</div>
+        <div class="skill-item">Typing &amp; Keyboard Skills</div>
+        <div class="skill-item">Digital Literacy</div>
+        <div class="skill-item">Introduction to Programming</div>
+        <div class="skill-item">Computer Lab Management</div>
+        <div class="skill-item">Curriculum Development</div>
+        <div class="skill-item">Student Assessment</div>
+        <div class="skill-item">Secondary Education</div>
+        <div class="skill-item">Punjabi &amp; Hindi Medium</div>
+        <div class="skill-item">E-Governance Tools</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOMETOWN -->
+  <section id="hometown">
+    <div class="wrapper">
+      <span class="section-label">Origins</span>
+      <h2>Hometown</h2>
+      <div class="hometown-block">
+        <div class="hometown-icon">🏡</div>
+        <div>
+          <h3>Delianwali, District Faridkot</h3>
+          <p>Punjab, India</p>
+          <p>
+            I hail from the town of <strong style="color:var(--saffron)">Delianwali</strong>,
+            situated in <strong style="color:var(--saffron)">District Faridkot</strong>,
+            Punjab — a land known for its rich Sikh heritage, warm hospitality, and
+            agricultural spirit.
+          </p>
+          <p>
+            My upbringing in rural Punjab deeply informs my commitment to education and
+            my belief in the transformative power of knowledge for every child,
+            regardless of their background.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrapper">
+      <span class="section-label">Get in Touch</span>
+      <h2>Contact</h2>
+      <p>Feel free to reach out for academic queries or professional correspondence.</p>
+      <ul class="contact-list">
+        <li>
+          <span class="icon">✉</span>
+          <span class="key">Email</span>
+          <a href="mailto:paramjitkaur@example.com">paramjitkaur@example.com</a>
+        </li>
+        <li>
+          <span class="icon">✆</span>
+          <span class="key">Phone</span>
+          <span>+91 &nbsp;XXXXX &nbsp;XXXXX</span>
+        </li>
+        <li>
+          <span class="icon">🏫</span>
+          <span class="key">School</span>
+          <span>Government High School Madhak, Punjab</span>
+        </li>
+        <li>
+          <span class="icon">📍</span>
+          <span class="key">Location</span>
+          <span>Delianwali, District Faridkot, Punjab, India</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2024 &nbsp;<strong>Paramjit Kaur</strong>&nbsp; · &nbsp;Computer Faculty, GHS Madhak, Punjab</p>
+    <p style="margin-top:0.4rem; font-size:0.75rem;">Delianwali &nbsp;·&nbsp; District Faridkot &nbsp;·&nbsp; Punjab, India</p>
+  </footer>
+
+</body>
+</html>
